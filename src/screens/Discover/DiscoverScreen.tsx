@@ -23,9 +23,25 @@ export function DiscoverScreen({ navigation }: any) {
   const { theme } = useThemeStore();
   const { colors } = theme;
   const {
-    currentProfile, isLoading, isOutOfProfiles, newMatchProfile,
+    currentProfile, isLoading, isOutOfProfiles, newMatchProfile, newMatchId,
     processSwipe, nextProfile, clearNewMatch, loadProfiles, requestLocation, refreshLocation,
   } = useDiscover();
+
+  const openNewMatchChat = () => {
+    if (!newMatchProfile || !newMatchId) {
+      clearNewMatch();
+      return;
+    }
+    const profile = newMatchProfile;
+    const matchId = newMatchId;
+    const primary = profile.photos.find((p) => p.is_primary) || profile.photos[0];
+    clearNewMatch();
+    navigation.navigate('Chat', {
+      matchId,
+      profileName: profile.user.name,
+      profilePhoto: primary?.url || primary?.storage_path,
+    });
+  };
 
   const translateX = useSharedValue(0);
   const translateY = useSharedValue(0);
@@ -203,7 +219,7 @@ export function DiscoverScreen({ navigation }: any) {
               You and {newMatchProfile.user.name} liked each other
             </Text>
             <View style={styles.matchActions}>
-              <Button title="Send a Message" onPress={() => { clearNewMatch(); }} variant="primary" size="lg" style={{ flex: 1 }} />
+              <Button title="Send a Message" onPress={openNewMatchChat} variant="primary" size="lg" style={{ flex: 1 }} />
               <Button title="Keep Swiping" onPress={clearNewMatch} variant="outline" size="lg" style={{ flex: 1 }} />
             </View>
           </View>

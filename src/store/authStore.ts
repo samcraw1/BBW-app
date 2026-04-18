@@ -14,6 +14,7 @@ interface AuthState {
   signInWithApple: () => Promise<{ error: Error | null }>;
   signInWithGoogle: () => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
+  deleteAccount: () => Promise<{ error: Error | null }>;
   setOnboarded: (value: boolean) => void;
 }
 
@@ -97,6 +98,20 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   signOut: async () => {
     await supabase.auth.signOut();
     set({ session: null, user: null, isOnboarded: false });
+  },
+
+  deleteAccount: async () => {
+    try {
+      const { error } = await supabase.functions.invoke('delete-account', {
+        method: 'POST',
+      });
+      if (error) return { error: new Error(error.message) };
+      await supabase.auth.signOut();
+      set({ session: null, user: null, isOnboarded: false });
+      return { error: null };
+    } catch (e) {
+      return { error: e as Error };
+    }
   },
 
   setOnboarded: (value: boolean) => set({ isOnboarded: value }),

@@ -4,6 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { ActivityIndicator, View } from 'react-native';
 import { RootStackParamList } from '../types';
 import { useAuthStore, useThemeStore } from '../store';
+import { usePushNotifications } from '../hooks';
 import { AuthNavigator } from './AuthNavigator';
 import { OnboardingNavigator } from './OnboardingNavigator';
 import { MainTabNavigator } from './MainTabNavigator';
@@ -21,6 +22,8 @@ export function RootNavigator() {
   useEffect(() => {
     initialize();
   }, []);
+
+  usePushNotifications(session?.user?.id ?? null);
 
   const navigationTheme = {
     ...(mode === 'dark' ? DarkTheme : DefaultTheme),

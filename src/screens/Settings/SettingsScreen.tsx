@@ -31,7 +31,7 @@ function SectionHeader({ title }: { title: string }) {
 export function SettingsScreen({ navigation }: any) {
   const { theme, mode, toggleMode } = useThemeStore();
   const { colors } = theme;
-  const { signOut } = useAuthStore();
+  const { signOut, deleteAccount } = useAuthStore();
 
   const handleSignOut = () => {
     Alert.alert('Sign Out', 'Are you sure you want to sign out?', [
@@ -43,7 +43,16 @@ export function SettingsScreen({ navigation }: any) {
   const handleDeleteAccount = () => {
     Alert.alert('Delete Account', 'This action is permanent and cannot be undone. All your data will be deleted.', [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Delete', style: 'destructive', onPress: () => {} },
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: async () => {
+          const { error } = await deleteAccount();
+          if (error) {
+            Alert.alert('Could not delete account', error.message);
+          }
+        },
+      },
     ]);
   };
 

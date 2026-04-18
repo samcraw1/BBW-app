@@ -1,0 +1,13 @@
+{
+  "extends": ["expo"],
+  "ignorePatterns": [
+    "node_modules/",
+    "supabase/functions/",
+    ".expo/",
+    "dist/",
+    "web-build/"
+  ],
+  "rules": {
+    "react-hooks/exhaustive-deps": "warn"
+  }
+}

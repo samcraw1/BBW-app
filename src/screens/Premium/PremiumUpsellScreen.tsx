@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useThemeStore } from '../../store';
@@ -84,10 +84,20 @@ export function PremiumUpsellScreen({ navigation }: any) {
         </View>
 
         <Button
-          title="Subscribe Now"
-          onPress={() => {}}
+          title="Coming Soon"
+          onPress={() =>
+            Alert.alert(
+              'Premium Coming Soon',
+              "We're putting the finishing touches on Premium. We'll let you know the moment it's ready.",
+            )
+          }
           size="lg"
-          style={{ marginHorizontal: Spacing.lg, marginTop: Spacing.lg, backgroundColor: colors.premium }}
+          style={{
+            marginHorizontal: Spacing.lg,
+            marginTop: Spacing.lg,
+            backgroundColor: colors.premium,
+            opacity: 0.7,
+          }}
         />
 
         <Text style={[Typography.caption, { color: colors.textTertiary, textAlign: 'center', marginTop: Spacing.md, paddingHorizontal: Spacing.xl }]}>

@@ -28,11 +28,19 @@ export function ProfileDetailScreen({ navigation, route }: any) {
 
   const { user, photos, prompts } = profile;
 
+  const submitReport = async (reason: 'fake' | 'harassment' | 'inappropriate') => {
+    const { error } = await reportUser(userId, reason);
+    Alert.alert(
+      error ? 'Report failed' : 'Report submitted',
+      error ? error.message : 'Thanks — our team will review this profile.',
+    );
+  };
+
   const handleReport = () => {
     Alert.alert('Report User', 'Why are you reporting this user?', [
-      { text: 'Fake Profile', onPress: () => reportUser(userId, 'fake') },
-      { text: 'Harassment', onPress: () => reportUser(userId, 'harassment') },
-      { text: 'Inappropriate', onPress: () => reportUser(userId, 'inappropriate') },
+      { text: 'Fake Profile', onPress: () => submitReport('fake') },
+      { text: 'Harassment', onPress: () => submitReport('harassment') },
+      { text: 'Inappropriate', onPress: () => submitReport('inappropriate') },
       { text: 'Cancel', style: 'cancel' },
     ]);
   };
@@ -40,7 +48,18 @@ export function ProfileDetailScreen({ navigation, route }: any) {
   const handleBlock = () => {
     Alert.alert('Block User', `Block ${user.name}? They won't be able to see your profile.`, [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Block', style: 'destructive', onPress: () => { blockUser(userId); navigation.goBack(); } },
+      {
+        text: 'Block',
+        style: 'destructive',
+        onPress: async () => {
+          const { error } = await blockUser(userId);
+          if (error) {
+            Alert.alert('Could not block', error.message);
+            return;
+          }
+          navigation.goBack();
+        },
+      },
     ]);
   };
 

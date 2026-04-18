@@ -17,6 +17,7 @@ interface MatchState {
   isLoading: boolean;
   hasMore: boolean;
   newMatchProfile: ProfileCard | null; // for match animation
+  newMatchId: string | null;
 
   fetchMatches: () => Promise<void>;
   fetchDiscoverProfiles: (params: {
@@ -39,6 +40,7 @@ export const useMatchStore = create<MatchState>((set, get) => ({
   isLoading: false,
   hasMore: true,
   newMatchProfile: null,
+  newMatchId: null,
 
   fetchMatches: async () => {
     set({ isLoading: true });
@@ -141,7 +143,10 @@ export const useMatchStore = create<MatchState>((set, get) => ({
 
       if (response.matched) {
         const { discoverProfiles, currentIndex } = get();
-        set({ newMatchProfile: discoverProfiles[currentIndex] });
+        set({
+          newMatchProfile: discoverProfiles[currentIndex],
+          newMatchId: response.match_id ?? null,
+        });
         // Refresh matches list
         get().fetchMatches();
       }
@@ -174,5 +179,5 @@ export const useMatchStore = create<MatchState>((set, get) => ({
     set({ matches: matches.filter((m) => m.match.id !== matchId) });
   },
 
-  clearNewMatch: () => set({ newMatchProfile: null }),
+  clearNewMatch: () => set({ newMatchProfile: null, newMatchId: null }),
 }));
